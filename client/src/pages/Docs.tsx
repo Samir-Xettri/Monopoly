@@ -3,7 +3,16 @@
 
 import React, { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { ChevronRight, ExternalLink, Code2, BookOpen, Layers, Map, Settings, FileText } from "lucide-react";
+import {
+  ChevronRight,
+  ExternalLink,
+  Code2,
+  BookOpen,
+  Layers,
+  Map,
+  Settings,
+  FileText,
+} from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CITIES, GROUPS, RAILROADS, UTILITIES, formatRs } from "@/lib/cities";
@@ -52,30 +61,62 @@ function DocIntroduction() {
     <article className="prose-custom">
       <h1>Introduction</h1>
       <p className="lead">
-        <strong>Nepali Monopoly</strong> is a richup.io-inspired board game reimagined with the cities, culture, and spirit of Nepal. This documentation covers everything you need to understand the game design, the website codebase, and how to extend or deploy the project.
+        <strong>Nepali Monopoly</strong> is a richup.io-inspired board game
+        reimagined with the cities, culture, and spirit of Nepal. This
+        documentation covers everything you need to understand the game design,
+        the website codebase, and how to extend or deploy the project.
       </p>
       <h2>What is Nepali Monopoly?</h2>
       <p>
-        Nepali Monopoly replaces the traditional Monopoly countries and cities with 24 real cities from across Nepal's seven provinces. The game uses Nepali Rupees (Rs.) as currency, features Nepali cultural motifs (mountains, pagodas, the national flag), and is designed to be both a playable board game and an educational tool about Nepali geography.
+        Nepali Monopoly replaces the traditional Monopoly countries and cities
+        with 24 real cities from across Nepal's seven provinces. The game uses
+        Nepali Rupees (Rs.) as currency, features Nepali cultural motifs
+        (mountains, pagodas, the national flag), and is designed to be both a
+        playable board game and an educational tool about Nepali geography.
       </p>
       <h2>Project Goals</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose my-6">
         {[
-          { icon: "🎲", title: "Playable Game", desc: "A fully functional Monopoly variant with Nepali cities and pricing." },
-          { icon: "🗺️", title: "Cultural Education", desc: "Each city card teaches players about Nepal's geography and culture." },
-          { icon: "💻", title: "Open Source Website", desc: "A React + Vite website with full documentation for developers." },
-          { icon: "🎨", title: "Professional Design", desc: "A dark-luxe aesthetic inspired by richup.io and Nepali cultural motifs." },
-        ].map((g) => (
-          <div key={g.title} className="p-4 rounded-xl border border-white/10 bg-white/[0.03]">
+          {
+            icon: "🎲",
+            title: "Playable Game",
+            desc: "A fully functional Monopoly variant with Nepali cities and pricing.",
+          },
+          {
+            icon: "🗺️",
+            title: "Cultural Education",
+            desc: "Each city card teaches players about Nepal's geography and culture.",
+          },
+          {
+            icon: "💻",
+            title: "Open Source Website",
+            desc: "A React + Vite website with full documentation for developers.",
+          },
+          {
+            icon: "🎨",
+            title: "Professional Design",
+            desc: "A dark-luxe aesthetic inspired by richup.io and Nepali cultural motifs.",
+          },
+        ].map(g => (
+          <div
+            key={g.title}
+            className="p-4 rounded-xl border border-white/10 bg-white/[0.03]"
+          >
             <div className="text-2xl mb-2">{g.icon}</div>
-            <div className="text-white font-semibold text-sm mb-1">{g.title}</div>
+            <div className="text-white font-semibold text-sm mb-1">
+              {g.title}
+            </div>
             <div className="text-white/50 text-sm">{g.desc}</div>
           </div>
         ))}
       </div>
       <h2>How to Use This Documentation</h2>
       <p>
-        Use the sidebar to navigate between sections. The <strong>Game Concepts</strong> section covers the board design and property data. The <strong>Developer Guide</strong> covers the codebase structure, tech stack, and deployment instructions. The <strong>Reference</strong> section provides a full property data table.
+        Use the sidebar to navigate between sections. The{" "}
+        <strong>Game Concepts</strong> section covers the board design and
+        property data. The <strong>Developer Guide</strong> covers the codebase
+        structure, tech stack, and deployment instructions. The{" "}
+        <strong>Reference</strong> section provides a full property data table.
       </p>
     </article>
   );
@@ -85,7 +126,9 @@ function DocQuickStart() {
   return (
     <article className="prose-custom">
       <h1>Quick Start</h1>
-      <p className="lead">Get the Nepali Monopoly website running locally in under 5 minutes.</p>
+      <p className="lead">
+        Get the Nepali Monopoly website running locally in under 5 minutes.
+      </p>
       <h2>Prerequisites</h2>
       <p>Ensure you have the following installed:</p>
       <div className="space-y-2 not-prose my-4">
@@ -93,8 +136,11 @@ function DocQuickStart() {
           { tool: "Node.js", version: "v22+", url: "https://nodejs.org" },
           { tool: "pnpm", version: "v10+", url: "https://pnpm.io" },
           { tool: "Git", version: "any", url: "https://git-scm.com" },
-        ].map((t) => (
-          <div key={t.tool} className="flex items-center justify-between p-3 rounded-lg bg-white/[0.03] border border-white/10">
+        ].map(t => (
+          <div
+            key={t.tool}
+            className="flex items-center justify-between p-3 rounded-lg bg-white/[0.03] border border-white/10"
+          >
             <div className="flex items-center gap-3">
               <Code2 size={14} className="text-[#E63946]" />
               <span className="text-white font-mono text-sm">{t.tool}</span>
@@ -106,7 +152,7 @@ function DocQuickStart() {
       <h2>Installation</h2>
       <p>Clone the repository and install dependencies:</p>
       <CodeBlock>{`# Clone the repository
-git clone https://github.com/your-username/nepali-monopoly-website.git
+git clone <your-repository-url>
 cd nepali-monopoly-website
 
 # Install dependencies
@@ -114,7 +160,9 @@ pnpm install
 
 # Start the development server
 pnpm dev`}</CodeBlock>
-      <p>The development server will start at <code>http://localhost:3000</code>.</p>
+      <p>
+        The development server will start at <code>http://localhost:3000</code>.
+      </p>
       <h2>Building for Production</h2>
       <CodeBlock>{`# Build the project
 pnpm build
@@ -129,7 +177,11 @@ function DocBoardLayout() {
   return (
     <article className="prose-custom">
       <h1>Board Layout</h1>
-      <p className="lead">The Nepali Monopoly board is a 2600×2600 px square board with 40 tiles arranged around the perimeter, a central branding area, and 8 colour-coded property groups.</p>
+      <p className="lead">
+        The Nepali Monopoly board is a 2600×2600 px square board with 40 tiles
+        arranged around the perimeter, a central branding area, and 8
+        colour-coded property groups.
+      </p>
       <h2>Board Dimensions</h2>
       <table className="not-prose w-full text-sm border-collapse my-4">
         <tbody>
@@ -150,22 +202,53 @@ function DocBoardLayout() {
         </tbody>
       </table>
       <h2>Side Layout</h2>
-      <p>The board is divided into four sides, each containing tiles read from the corner outward:</p>
+      <p>
+        The board is divided into four sides, each containing tiles read from
+        the corner outward:
+      </p>
       <div className="not-prose space-y-3 my-4">
         {[
-          { side: "Bottom Row (→)", tiles: "GO, Birgunj, Surprise, Janakpur, Income Tax, TIA Airport, Dharan, Chance, Itahari, Biratnagar, Jail" },
-          { side: "Right Column (↑)", tiles: "Butwal, Hetauda, Electricity Co., Nepalgunj, Chance, Dhangadhi, Bhairahawa, Water Works, Mahendranagar, Karnali Express, Free Parking" },
-          { side: "Top Row (←)", tiles: "Bharatpur, Chance, Tulsipur, Dang, Gandaki Express, Bhaktapur, Surprise, Kirtipur, Luxury Tax, Lalitpur, Go to Jail" },
-          { side: "Left Column (↓)", tiles: "Pokhara, Gorkha, Bagmati Express, Chitwan, Surprise, Patan, Chance, Kathmandu, Income Tax, TIA Airport 2, GO" },
-        ].map((s) => (
-          <div key={s.side} className="p-4 rounded-lg border border-white/10 bg-white/[0.03]">
-            <div className="text-[#E63946] font-semibold text-sm mb-1">{s.side}</div>
-            <div className="text-white/50 text-xs leading-relaxed">{s.tiles}</div>
+          {
+            side: "Bottom Row (→)",
+            tiles:
+              "GO, Birgunj, Surprise, Janakpur, Income Tax, TIA Airport, Dharan, Chance, Itahari, Biratnagar, Jail",
+          },
+          {
+            side: "Right Column (↑)",
+            tiles:
+              "Butwal, Hetauda, Electricity Co., Nepalgunj, Chance, Dhangadhi, Bhairahawa, Water Works, Mahendranagar, Karnali Express, Free Parking",
+          },
+          {
+            side: "Top Row (←)",
+            tiles:
+              "Bharatpur, Chance, Tulsipur, Dang, Gandaki Express, Bhaktapur, Surprise, Kirtipur, Luxury Tax, Lalitpur, Go to Jail",
+          },
+          {
+            side: "Left Column (↓)",
+            tiles:
+              "Pokhara, Gorkha, Bagmati Express, Chitwan, Surprise, Patan, Chance, Kathmandu, Income Tax, TIA Airport 2, GO",
+          },
+        ].map(s => (
+          <div
+            key={s.side}
+            className="p-4 rounded-lg border border-white/10 bg-white/[0.03]"
+          >
+            <div className="text-[#E63946] font-semibold text-sm mb-1">
+              {s.side}
+            </div>
+            <div className="text-white/50 text-xs leading-relaxed">
+              {s.tiles}
+            </div>
           </div>
         ))}
       </div>
       <h2>Center Panel</h2>
-      <p>The center of the board features the game title "NEPALI MONOPOLY" in large bold typography, with the Devanagari subtitle "नेपाली शहरहरूको खेल". Decorative elements include mountain silhouettes, pagoda icons, a large dice illustration, and the Nepal flag colour palette.</p>
+      <p>
+        The center of the board features the game title "NEPALI MONOPOLY" in
+        large bold typography, with the Devanagari subtitle "नेपाली शहरहरूको
+        खेल". Decorative elements include mountain silhouettes, pagoda icons, a
+        large dice illustration, and the Nepal flag colour palette.
+      </p>
     </article>
   );
 }
@@ -174,14 +257,23 @@ function DocProperties() {
   return (
     <article className="prose-custom">
       <h1>Properties & Cities</h1>
-      <p className="lead">All 24 city properties on the board, organised by colour group from cheapest (Crimson) to most expensive (Pink).</p>
-      {GROUPS.map((g) => {
-        const cities = CITIES.filter((c) => c.group === g.id);
+      <p className="lead">
+        All 24 city properties on the board, organised by colour group from
+        cheapest (Crimson) to most expensive (Pink).
+      </p>
+      {GROUPS.map(g => {
+        const cities = CITIES.filter(c => c.group === g.id);
         return (
           <div key={g.id} className="not-prose mb-10">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-4 h-4 rounded" style={{ backgroundColor: g.color }} />
-              <h3 className="text-white font-bold text-lg" style={{ fontFamily: "var(--font-display)" }}>
+              <div
+                className="w-4 h-4 rounded"
+                style={{ backgroundColor: g.color }}
+              />
+              <h3
+                className="text-white font-bold text-lg"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
                 {g.label} Group
               </h3>
             </div>
@@ -189,23 +281,56 @@ function DocProperties() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-white/10 bg-white/[0.03]">
-                    <th className="text-left px-4 py-3 text-white/50 font-medium">City</th>
-                    <th className="text-left px-4 py-3 text-white/50 font-medium">Nepali</th>
-                    <th className="text-right px-4 py-3 text-white/50 font-medium">Price</th>
-                    <th className="text-right px-4 py-3 text-white/50 font-medium">Base Rent</th>
-                    <th className="text-right px-4 py-3 text-white/50 font-medium">Hotel Rent</th>
-                    <th className="text-left px-4 py-3 text-white/50 font-medium">Province</th>
+                    <th className="text-left px-4 py-3 text-white/50 font-medium">
+                      City
+                    </th>
+                    <th className="text-left px-4 py-3 text-white/50 font-medium">
+                      Nepali
+                    </th>
+                    <th className="text-right px-4 py-3 text-white/50 font-medium">
+                      Price
+                    </th>
+                    <th className="text-right px-4 py-3 text-white/50 font-medium">
+                      Base Rent
+                    </th>
+                    <th className="text-right px-4 py-3 text-white/50 font-medium">
+                      Hotel Rent
+                    </th>
+                    <th className="text-left px-4 py-3 text-white/50 font-medium">
+                      Province
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
-                  {cities.map((c) => (
-                    <tr key={c.id} className="border-b border-white/5 hover:bg-white/[0.02]">
-                      <td className="px-4 py-3 text-white font-semibold">{c.name}</td>
-                      <td className="px-4 py-3 text-white/60" style={{ fontFamily: "var(--font-devanagari)" }}>{c.nameNepali}</td>
-                      <td className="px-4 py-3 text-right text-white/80">{formatRs(c.price)}</td>
-                      <td className="px-4 py-3 text-right" style={{ color: g.color }}>{formatRs(c.rent)}</td>
-                      <td className="px-4 py-3 text-right text-[#F4A261]">{formatRs(c.houseRent[4])}</td>
-                      <td className="px-4 py-3 text-white/40 text-xs">{c.province}</td>
+                  {cities.map(c => (
+                    <tr
+                      key={c.id}
+                      className="border-b border-white/5 hover:bg-white/[0.02]"
+                    >
+                      <td className="px-4 py-3 text-white font-semibold">
+                        {c.name}
+                      </td>
+                      <td
+                        className="px-4 py-3 text-white/60"
+                        style={{ fontFamily: "var(--font-devanagari)" }}
+                      >
+                        {c.nameNepali}
+                      </td>
+                      <td className="px-4 py-3 text-right text-white/80">
+                        {formatRs(c.price)}
+                      </td>
+                      <td
+                        className="px-4 py-3 text-right"
+                        style={{ color: g.color }}
+                      >
+                        {formatRs(c.rent)}
+                      </td>
+                      <td className="px-4 py-3 text-right text-[#F4A261]">
+                        {formatRs(c.houseRent[4])}
+                      </td>
+                      <td className="px-4 py-3 text-white/40 text-xs">
+                        {c.province}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -222,9 +347,14 @@ function DocSpecialTiles() {
   return (
     <article className="prose-custom">
       <h1>Special Tiles</h1>
-      <p className="lead">Non-property tiles that trigger special actions when landed on.</p>
+      <p className="lead">
+        Non-property tiles that trigger special actions when landed on.
+      </p>
       <h2>Chance (चान्स)</h2>
-      <p>There are 3 Chance tiles on the board. When you land on one, draw the top card from the Chance deck. Sample Chance cards include:</p>
+      <p>
+        There are 3 Chance tiles on the board. When you land on one, draw the
+        top card from the Chance deck. Sample Chance cards include:
+      </p>
       <div className="not-prose space-y-2 my-4">
         {[
           "Advance to Kathmandu. If you pass GO, collect Rs. 20,000.",
@@ -234,15 +364,20 @@ function DocSpecialTiles() {
           "Go directly to Jail. Do not pass GO.",
           "Bank error in your favour. Collect Rs. 2,000.",
           "Advance to TIA Airport. If unowned, you may buy it.",
-        ].map((card) => (
-          <div key={card} className="flex gap-3 p-3 rounded-lg bg-[#E63946]/5 border border-[#E63946]/20 text-sm text-white/70">
+        ].map(card => (
+          <div
+            key={card}
+            className="flex gap-3 p-3 rounded-lg bg-[#E63946]/5 border border-[#E63946]/20 text-sm text-white/70"
+          >
             <span className="text-[#E63946] font-bold">→</span>
             {card}
           </div>
         ))}
       </div>
       <h2>Surprise / Community Chest (सरप्राइज)</h2>
-      <p>There are 3 Surprise tiles on the board. Sample Surprise cards include:</p>
+      <p>
+        There are 3 Surprise tiles on the board. Sample Surprise cards include:
+      </p>
       <div className="not-prose space-y-2 my-4">
         {[
           "Collect Rs. 10,000 from the bank — Dashain bonus!",
@@ -251,8 +386,11 @@ function DocSpecialTiles() {
           "Income tax refund. Collect Rs. 2,000.",
           "Pay school fees of Rs. 1,500.",
           "Receive Rs. 500 from each player — it's your birthday!",
-        ].map((card) => (
-          <div key={card} className="flex gap-3 p-3 rounded-lg bg-[#F4A261]/5 border border-[#F4A261]/20 text-sm text-white/70">
+        ].map(card => (
+          <div
+            key={card}
+            className="flex gap-3 p-3 rounded-lg bg-[#F4A261]/5 border border-[#F4A261]/20 text-sm text-white/70"
+          >
             <span className="text-[#F4A261] font-bold">→</span>
             {card}
           </div>
@@ -285,7 +423,10 @@ function DocProjectStructure() {
   return (
     <article className="prose-custom">
       <h1>Project Structure</h1>
-      <p className="lead">The Nepali Monopoly website is a React + Vite static web application. Here is the complete file structure.</p>
+      <p className="lead">
+        The Nepali Monopoly website is a React + Vite static web application.
+        Here is the complete file structure.
+      </p>
       <CodeBlock>{`nepali-monopoly-website/
 ├── client/
 │   ├── index.html              # HTML entry point (fonts, meta tags)
@@ -318,12 +459,27 @@ function DocProjectStructure() {
       <h2>Key Files</h2>
       <div className="not-prose space-y-3 my-4">
         {[
-          { file: "client/src/lib/cities.ts", desc: "The single source of truth for all property data. Edit this file to change city names, prices, or groups." },
-          { file: "client/src/index.css", desc: "All design tokens (colors, fonts, spacing) are defined here as CSS custom properties." },
-          { file: "client/src/App.tsx", desc: "Route definitions. Add new pages here." },
-          { file: "client/src/pages/Docs.tsx", desc: "The entire documentation site is rendered from this single file using section-based routing." },
-        ].map((f) => (
-          <div key={f.file} className="p-4 rounded-lg border border-white/10 bg-white/[0.03]">
+          {
+            file: "client/src/lib/cities.ts",
+            desc: "The single source of truth for all property data. Edit this file to change city names, prices, or groups.",
+          },
+          {
+            file: "client/src/index.css",
+            desc: "All design tokens (colors, fonts, spacing) are defined here as CSS custom properties.",
+          },
+          {
+            file: "client/src/App.tsx",
+            desc: "Route definitions. Add new pages here.",
+          },
+          {
+            file: "client/src/pages/Docs.tsx",
+            desc: "The entire documentation site is rendered from this single file using section-based routing.",
+          },
+        ].map(f => (
+          <div
+            key={f.file}
+            className="p-4 rounded-lg border border-white/10 bg-white/[0.03]"
+          >
             <code className="text-[#E63946] text-xs">{f.file}</code>
             <p className="text-white/60 text-sm mt-1">{f.desc}</p>
           </div>
@@ -337,23 +493,70 @@ function DocTechStack() {
   return (
     <article className="prose-custom">
       <h1>Tech Stack</h1>
-      <p className="lead">The Nepali Monopoly website is built with a modern, minimal tech stack optimised for a static frontend experience.</p>
+      <p className="lead">
+        The Nepali Monopoly website is built with a modern, minimal tech stack
+        optimised for a static frontend experience.
+      </p>
       <div className="not-prose space-y-4 my-6">
         {[
-          { name: "React 19", role: "UI Framework", desc: "Component-based UI with hooks and concurrent rendering.", color: "#61DAFB" },
-          { name: "Vite 7", role: "Build Tool", desc: "Lightning-fast HMR and optimised production builds.", color: "#646CFF" },
-          { name: "TypeScript 5.6", role: "Type Safety", desc: "Full type coverage across all components and data models.", color: "#3178C6" },
-          { name: "Tailwind CSS 4", role: "Styling", desc: "Utility-first CSS with custom design tokens in OKLCH colour space.", color: "#38BDF8" },
-          { name: "Wouter 3", role: "Routing", desc: "Lightweight client-side routing (alternative to React Router).", color: "#06D6A0" },
-          { name: "shadcn/ui", role: "Component Library", desc: "Accessible, unstyled Radix UI primitives with Tailwind styling.", color: "#F4A261" },
-          { name: "Lucide React", role: "Icons", desc: "Consistent, clean SVG icon set.", color: "#E63946" },
-        ].map((t) => (
-          <div key={t.name} className="flex items-start gap-4 p-4 rounded-xl border border-white/10 bg-white/[0.03]">
-            <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0" style={{ backgroundColor: t.color }} />
+          {
+            name: "React 19",
+            role: "UI Framework",
+            desc: "Component-based UI with hooks and concurrent rendering.",
+            color: "#61DAFB",
+          },
+          {
+            name: "Vite 7",
+            role: "Build Tool",
+            desc: "Lightning-fast HMR and optimised production builds.",
+            color: "#646CFF",
+          },
+          {
+            name: "TypeScript 5.6",
+            role: "Type Safety",
+            desc: "Full type coverage across all components and data models.",
+            color: "#3178C6",
+          },
+          {
+            name: "Tailwind CSS 4",
+            role: "Styling",
+            desc: "Utility-first CSS with custom design tokens in OKLCH colour space.",
+            color: "#38BDF8",
+          },
+          {
+            name: "Wouter 3",
+            role: "Routing",
+            desc: "Lightweight client-side routing (alternative to React Router).",
+            color: "#06D6A0",
+          },
+          {
+            name: "shadcn/ui",
+            role: "Component Library",
+            desc: "Accessible, unstyled Radix UI primitives with Tailwind styling.",
+            color: "#F4A261",
+          },
+          {
+            name: "Lucide React",
+            role: "Icons",
+            desc: "Consistent, clean SVG icon set.",
+            color: "#E63946",
+          },
+        ].map(t => (
+          <div
+            key={t.name}
+            className="flex items-start gap-4 p-4 rounded-xl border border-white/10 bg-white/[0.03]"
+          >
+            <div
+              className="w-2 h-2 rounded-full mt-2 flex-shrink-0"
+              style={{ backgroundColor: t.color }}
+            />
             <div className="flex-1">
               <div className="flex items-baseline gap-3">
                 <span className="text-white font-bold">{t.name}</span>
-                <span className="text-xs px-2 py-0.5 rounded" style={{ backgroundColor: t.color + "22", color: t.color }}>
+                <span
+                  className="text-xs px-2 py-0.5 rounded"
+                  style={{ backgroundColor: t.color + "22", color: t.color }}
+                >
                   {t.role}
                 </span>
               </div>
@@ -363,16 +566,25 @@ function DocTechStack() {
         ))}
       </div>
       <h2>Design System</h2>
-      <p>The design follows the <strong>Dark Luxe / Neo-Brutalist Game UI</strong> philosophy:</p>
+      <p>
+        The design follows the{" "}
+        <strong>Dark Luxe / Neo-Brutalist Game UI</strong> philosophy:
+      </p>
       <div className="not-prose grid grid-cols-2 gap-3 my-4">
         {[
           { label: "Background", value: "#0D0D1A", color: "#0D0D1A" },
           { label: "Primary (Nepal Red)", value: "#E63946", color: "#E63946" },
           { label: "Accent (Gold)", value: "#F4A261", color: "#F4A261" },
           { label: "Teal", value: "#2EC4B6", color: "#2EC4B6" },
-        ].map((c) => (
-          <div key={c.label} className="flex items-center gap-3 p-3 rounded-lg border border-white/10">
-            <div className="w-8 h-8 rounded border border-white/20 flex-shrink-0" style={{ backgroundColor: c.color }} />
+        ].map(c => (
+          <div
+            key={c.label}
+            className="flex items-center gap-3 p-3 rounded-lg border border-white/10"
+          >
+            <div
+              className="w-8 h-8 rounded border border-white/20 flex-shrink-0"
+              style={{ backgroundColor: c.color }}
+            />
             <div>
               <div className="text-white text-xs font-semibold">{c.label}</div>
               <div className="text-white/40 text-xs font-mono">{c.value}</div>
@@ -380,7 +592,11 @@ function DocTechStack() {
           </div>
         ))}
       </div>
-      <p>Typography uses <strong>Playfair Display</strong> for headings, <strong>DM Sans</strong> for body text, and <strong>Noto Sans Devanagari</strong> for Nepali script.</p>
+      <p>
+        Typography uses <strong>Playfair Display</strong> for headings,{" "}
+        <strong>DM Sans</strong> for body text, and{" "}
+        <strong>Noto Sans Devanagari</strong> for Nepali script.
+      </p>
     </article>
   );
 }
@@ -389,10 +605,16 @@ function DocDeployment() {
   return (
     <article className="prose-custom">
       <h1>Deployment</h1>
-      <p className="lead">The Nepali Monopoly website is a static React application that can be deployed to any static hosting provider.</p>
+      <p className="lead">
+        The Nepali Monopoly website is a static React application that can be
+        deployed to any static hosting provider.
+      </p>
       <h2>Building for Production</h2>
       <CodeBlock>{`pnpm build`}</CodeBlock>
-      <p>This generates a <code>dist/</code> directory containing the optimised static files.</p>
+      <p>
+        This generates a <code>dist/</code> directory containing the optimised
+        static files.
+      </p>
       <h2>Deploying to Vercel</h2>
       <CodeBlock>{`# Install Vercel CLI
 npm i -g vercel
@@ -421,7 +643,9 @@ netlify deploy --prod --dir=dist`}</CodeBlock>
             ["VITE_ANALYTICS_WEBSITE_ID", "Analytics website ID (optional)"],
           ].map(([k, v]) => (
             <tr key={k} className="border-b border-white/5">
-              <td className="py-2 pr-4 font-mono text-[#E63946] text-xs">{k}</td>
+              <td className="py-2 pr-4 font-mono text-[#E63946] text-xs">
+                {k}
+              </td>
               <td className="py-2 text-white/60 text-xs">{v}</td>
             </tr>
           ))}
@@ -435,7 +659,10 @@ function DocPropertyData() {
   return (
     <article className="prose-custom">
       <h1>Full Property Data</h1>
-      <p className="lead">Complete reference table for all 24 city properties, 4 transport hubs, and 2 utility companies.</p>
+      <p className="lead">
+        Complete reference table for all 24 city properties, 4 transport hubs,
+        and 2 utility companies.
+      </p>
       <h2>City Properties</h2>
       <div className="not-prose overflow-x-auto rounded-xl border border-white/10 my-4">
         <table className="w-full text-xs">
@@ -454,22 +681,38 @@ function DocPropertyData() {
             </tr>
           </thead>
           <tbody>
-            {CITIES.map((c) => {
-              const g = GROUPS.find((g) => g.id === c.group)!;
+            {CITIES.map(c => {
+              const g = GROUPS.find(g => g.id === c.group)!;
               return (
-                <tr key={c.id} className="border-b border-white/5 hover:bg-white/[0.02]">
-                  <td className="px-3 py-2 text-white font-semibold">{c.name}</td>
+                <tr
+                  key={c.id}
+                  className="border-b border-white/5 hover:bg-white/[0.02]"
+                >
+                  <td className="px-3 py-2 text-white font-semibold">
+                    {c.name}
+                  </td>
                   <td className="px-3 py-2">
-                    <span className="px-1.5 py-0.5 rounded text-white text-xs" style={{ backgroundColor: g.color }}>
+                    <span
+                      className="px-1.5 py-0.5 rounded text-white text-xs"
+                      style={{ backgroundColor: g.color }}
+                    >
                       {g.label}
                     </span>
                   </td>
-                  <td className="px-3 py-2 text-right text-white/70">{c.price.toLocaleString()}</td>
-                  <td className="px-3 py-2 text-right text-white/70">{c.rent.toLocaleString()}</td>
+                  <td className="px-3 py-2 text-right text-white/70">
+                    {c.price.toLocaleString()}
+                  </td>
+                  <td className="px-3 py-2 text-right text-white/70">
+                    {c.rent.toLocaleString()}
+                  </td>
                   {c.houseRent.map((r, i) => (
-                    <td key={i} className="px-3 py-2 text-right text-white/50">{r.toLocaleString()}</td>
+                    <td key={i} className="px-3 py-2 text-right text-white/50">
+                      {r.toLocaleString()}
+                    </td>
                   ))}
-                  <td className="px-3 py-2 text-right text-white/50">{c.mortgage.toLocaleString()}</td>
+                  <td className="px-3 py-2 text-right text-white/50">
+                    {c.mortgage.toLocaleString()}
+                  </td>
                 </tr>
               );
             })}
@@ -483,21 +726,39 @@ function DocPropertyData() {
             <tr className="border-b border-white/10 bg-white/[0.05]">
               <th className="text-left px-4 py-3 text-white/50">Name</th>
               <th className="text-right px-4 py-3 text-white/50">Price</th>
-              <th className="text-right px-4 py-3 text-white/50">Rent (1 owned)</th>
-              <th className="text-right px-4 py-3 text-white/50">Rent (2 owned)</th>
-              <th className="text-right px-4 py-3 text-white/50">Rent (3 owned)</th>
-              <th className="text-right px-4 py-3 text-white/50">Rent (4 owned)</th>
+              <th className="text-right px-4 py-3 text-white/50">
+                Rent (1 owned)
+              </th>
+              <th className="text-right px-4 py-3 text-white/50">
+                Rent (2 owned)
+              </th>
+              <th className="text-right px-4 py-3 text-white/50">
+                Rent (3 owned)
+              </th>
+              <th className="text-right px-4 py-3 text-white/50">
+                Rent (4 owned)
+              </th>
             </tr>
           </thead>
           <tbody>
-            {RAILROADS.map((r) => (
+            {RAILROADS.map(r => (
               <tr key={r.id} className="border-b border-white/5">
                 <td className="px-4 py-3 text-white font-semibold">{r.name}</td>
-                <td className="px-4 py-3 text-right text-white/70">{formatRs(r.price)}</td>
-                <td className="px-4 py-3 text-right text-white/50">{formatRs(2500)}</td>
-                <td className="px-4 py-3 text-right text-white/50">{formatRs(5000)}</td>
-                <td className="px-4 py-3 text-right text-white/50">{formatRs(10000)}</td>
-                <td className="px-4 py-3 text-right text-[#2EC4B6]">{formatRs(20000)}</td>
+                <td className="px-4 py-3 text-right text-white/70">
+                  {formatRs(r.price)}
+                </td>
+                <td className="px-4 py-3 text-right text-white/50">
+                  {formatRs(2500)}
+                </td>
+                <td className="px-4 py-3 text-right text-white/50">
+                  {formatRs(5000)}
+                </td>
+                <td className="px-4 py-3 text-right text-white/50">
+                  {formatRs(10000)}
+                </td>
+                <td className="px-4 py-3 text-right text-[#2EC4B6]">
+                  {formatRs(20000)}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -514,10 +775,12 @@ function DocPropertyData() {
             </tr>
           </thead>
           <tbody>
-            {UTILITIES.map((u) => (
+            {UTILITIES.map(u => (
               <tr key={u.id} className="border-b border-white/5">
                 <td className="px-4 py-3 text-white font-semibold">{u.name}</td>
-                <td className="px-4 py-3 text-right text-white/70">{formatRs(u.price)}</td>
+                <td className="px-4 py-3 text-right text-white/70">
+                  {formatRs(u.price)}
+                </td>
                 <td className="px-4 py-3 text-white/50 text-xs">
                   {u.id === "electricity"
                     ? "Own 1: 4× dice roll. Own both: 10× dice roll."
@@ -536,7 +799,9 @@ function DocChangelog() {
   return (
     <article className="prose-custom">
       <h1>Changelog</h1>
-      <p className="lead">A record of all significant changes to the Nepali Monopoly project.</p>
+      <p className="lead">
+        A record of all significant changes to the Nepali Monopoly project.
+      </p>
       <div className="not-prose space-y-6 my-6">
         {[
           {
@@ -551,8 +816,11 @@ function DocChangelog() {
               "Canva project file created and uploaded to user's account.",
             ],
           },
-        ].map((entry) => (
-          <div key={entry.version} className="p-6 rounded-xl border border-white/10 bg-white/[0.03]">
+        ].map(entry => (
+          <div
+            key={entry.version}
+            className="p-6 rounded-xl border border-white/10 bg-white/[0.03]"
+          >
             <div className="flex items-center gap-3 mb-4">
               <span className="px-3 py-1 rounded-full bg-[#E63946]/20 text-[#E63946] text-sm font-bold">
                 {entry.version}
@@ -560,7 +828,7 @@ function DocChangelog() {
               <span className="text-white/40 text-sm">{entry.date}</span>
             </div>
             <ul className="space-y-2">
-              {entry.changes.map((c) => (
+              {entry.changes.map(c => (
                 <li key={c} className="flex gap-3 text-white/60 text-sm">
                   <span className="text-[#06D6A0] mt-0.5">✓</span>
                   {c}
@@ -607,7 +875,8 @@ const DOC_PAGES: Record<string, () => React.ReactElement> = {
 // ─── Main Docs component ──────────────────────────────────────────────────────
 export default function Docs() {
   const [location] = useLocation();
-  const pageId = location.replace("/docs/", "").replace("/docs", "") || "introduction";
+  const pageId =
+    location.replace("/docs/", "").replace("/docs", "") || "introduction";
   const PageComponent = DOC_PAGES[pageId] || DocIntroduction;
 
   return (
@@ -621,7 +890,10 @@ export default function Docs() {
             <div className="mb-6">
               <div className="flex items-center gap-2 mb-1">
                 <BookOpen size={16} className="text-[#E63946]" />
-                <span className="text-white font-bold text-sm" style={{ fontFamily: "var(--font-display)" }}>
+                <span
+                  className="text-white font-bold text-sm"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
                   Documentation
                 </span>
               </div>
@@ -629,14 +901,14 @@ export default function Docs() {
             </div>
 
             <nav className="space-y-6">
-              {DOC_SECTIONS.map((section) => (
+              {DOC_SECTIONS.map(section => (
                 <div key={section.group}>
                   <div className="flex items-center gap-2 text-white/30 text-xs uppercase tracking-widest mb-2">
                     {section.icon}
                     {section.group}
                   </div>
                   <ul className="space-y-0.5">
-                    {section.items.map((item) => {
+                    {section.items.map(item => {
                       const isActive = pageId === item.id;
                       return (
                         <li key={item.id}>
@@ -668,7 +940,9 @@ export default function Docs() {
 
             {/* Navigation arrows */}
             <div className="mt-16 pt-8 border-t border-white/10 flex justify-between items-center">
-              <p className="text-white/30 text-xs">Nepali Monopoly Documentation — v1.0.0</p>
+              <p className="text-white/30 text-xs">
+                Nepali Monopoly Documentation — v1.0.0
+              </p>
               <a
                 href="https://www.canva.com/design/DAHCbD-gIWs/lXKC5ZsRfZ-RIQNvL_m_AA/edit"
                 target="_blank"
