@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1772110362295,
+      "tag": "0000_brown_toxin",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1772110760247,
+      "tag": "0001_silky_wild_pack",
+      "breakpoints": true
+    }
+  ]
+}
